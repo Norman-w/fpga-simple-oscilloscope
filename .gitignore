@@ -1,0 +1,15 @@
+# Quartus编译中间文件
+db/
+incremental_db/
+output_files/*.rpt
+output_files/*.summary
+output_files/*.pin
+output_files/*.jdi
+output_files/*.sld
+output_files/*.done
+output_files/*.smsg
+
+# 保留重要输出文件
+!output_files/*.sof
+!output_files/*.pof
+

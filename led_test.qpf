@@ -1,0 +1,11 @@
+# Quartus Prime Project File
+# Project: LED Test
+
+QUARTUS_VERSION = "Version 18.1"
+DATE = "2025-11-28"
+
+# Project-Wide Assignments
+PROJECT_REVISION = "led_test"
+
+
+

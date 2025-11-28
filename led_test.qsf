@@ -1,0 +1,37 @@
+# Quartus Prime Settings File
+# Project: LED Test - 亮100ms灭200ms
+# Device: EP4CE10F17C8
+
+# 器件设置
+set_global_assignment -name FAMILY "Cyclone IV E"
+set_global_assignment -name DEVICE EP4CE10F17C8
+set_global_assignment -name TOP_LEVEL_ENTITY led_test
+set_global_assignment -name ORIGINAL_QUARTUS_VERSION 18.1
+set_global_assignment -name LAST_QUARTUS_VERSION "18.1.0 Lite Edition"
+set_global_assignment -name PROJECT_OUTPUT_DIRECTORY output_files
+
+# 编译设置
+set_global_assignment -name MIN_CORE_JUNCTION_TEMP 0
+set_global_assignment -name MAX_CORE_JUNCTION_TEMP 85
+set_global_assignment -name ERROR_CHECK_FREQUENCY_DIVISOR 1
+set_global_assignment -name NOMINAL_CORE_SUPPLY_VOLTAGE 1.2V
+
+# 配置设置
+set_global_assignment -name STRATIX_DEVICE_IO_STANDARD "3.3-V LVTTL"
+set_global_assignment -name POWER_PRESET_COOLING_SOLUTION "23 MM HEAT SINK WITH 200 LFPM AIRFLOW"
+set_global_assignment -name POWER_BOARD_THERMAL_MODEL "NONE (CONSERVATIVE)"
+
+# 引脚分配
+# 时钟输入 - 50MHz晶振（根据常见配置）
+set_location_assignment PIN_E1 -to clk
+
+# 测试引脚 - L3（推荐连接你的外置LED）
+set_location_assignment PIN_L3 -to test_pin
+
+# 引脚IO标准
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to clk
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to test_pin
+
+# Verilog源文件
+set_global_assignment -name VERILOG_FILE led_test.v
+
