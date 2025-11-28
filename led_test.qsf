@@ -22,8 +22,9 @@ set_global_assignment -name POWER_PRESET_COOLING_SOLUTION "23 MM HEAT SINK WITH 
 set_global_assignment -name POWER_BOARD_THERMAL_MODEL "NONE (CONSERVATIVE)"
 
 # 引脚分配
-# 时钟输入 - 25号引脚
-set_location_assignment PIN_25 -to clk
+# 时钟输入 - 91号引脚 (CLK4)
+# 注意：EP4CE6E22C8的板子时钟引脚可能因厂商而异，常见PIN_23或PIN_91
+set_location_assignment PIN_91 -to clk
 
 # LED输出 - 111号引脚
 set_location_assignment PIN_111 -to test_pin

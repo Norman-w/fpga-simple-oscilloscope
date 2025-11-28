@@ -256,6 +256,21 @@ Quartus 18.1不识别带N后缀的型号。
 - 确认Quartus路径正确（`quartus_path.txt`）
 - 查看编译报告：`output_files/led_test.fit.rpt`
 
+### 时钟引脚问题（重要！）
+**针对EP4CE6E22C8开发板：**
+- 不同厂商的开发板时钟引脚可能不同
+- 常见时钟引脚：
+  - PIN_23 (CLK1)
+  - PIN_91 (CLK4) ✓ 当前使用
+  - PIN_24 (CLK2)
+  - PIN_25 (CLK3)
+- **症状**：LED不闪烁或无变化
+- **解决方法**：
+  1. 查看开发板原理图确认时钟引脚
+  2. 或使用示波器测试上述引脚，找到稳定方波信号（50MHz或25MHz）
+  3. 修改`led_test.qsf`中的`set_location_assignment PIN_XX -to clk`
+  4. 重新编译并下载测试
+
 ### 下载失败
 - 确认USB-Blaster驱动已安装
 - 检查USB连接和开发板供电
