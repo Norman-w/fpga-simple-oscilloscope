@@ -1,0 +1,71 @@
+# Quartus Prime Settings File
+# Project: Simple Oscilloscope with AD9226
+# Device: EP4CE10F17C8
+
+# ========== 基本设置 ==========
+set_global_assignment -name FAMILY "Cyclone IV E"
+set_global_assignment -name DEVICE EP4CE10F17C8
+set_global_assignment -name TOP_LEVEL_ENTITY simple_scope
+set_global_assignment -name ORIGINAL_QUARTUS_VERSION 18.1
+set_global_assignment -name LAST_QUARTUS_VERSION "18.1.0 Lite Edition"
+set_global_assignment -name PROJECT_OUTPUT_DIRECTORY output_files
+
+# ========== 编译设置 ==========
+set_global_assignment -name MIN_CORE_JUNCTION_TEMP 0
+set_global_assignment -name MAX_CORE_JUNCTION_TEMP 85
+set_global_assignment -name ERROR_CHECK_FREQUENCY_DIVISOR 1
+set_global_assignment -name NOMINAL_CORE_SUPPLY_VOLTAGE 1.2V
+
+# ========== 配置设置 ==========
+set_global_assignment -name STRATIX_DEVICE_IO_STANDARD "3.3-V LVTTL"
+set_global_assignment -name POWER_PRESET_COOLING_SOLUTION "23 MM HEAT SINK WITH 200 LFPM AIRFLOW"
+set_global_assignment -name POWER_BOARD_THERMAL_MODEL "NONE (CONSERVATIVE)"
+
+# ========== 源文件 ==========
+set_global_assignment -name VERILOG_FILE simple_scope.v
+
+# ========== 时钟输入 ==========
+set_location_assignment PIN_E1 -to clk
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to clk
+
+# ========== AD9226通道A接口 ==========
+# 采样时钟输出 (ACK)
+set_location_assignment PIN_C15 -to adc_ack
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to adc_ack
+
+# 数据输入（A1-A12，对应Bit 0-11）
+set_location_assignment PIN_B16 -to adc_a[0]
+set_location_assignment PIN_D15 -to adc_a[1]
+set_location_assignment PIN_C16 -to adc_a[2]
+set_location_assignment PIN_F15 -to adc_a[3]
+set_location_assignment PIN_D16 -to adc_a[4]
+set_location_assignment PIN_G15 -to adc_a[5]
+# F16被ALTERA_nCEO占用，改用其他引脚
+set_location_assignment PIN_E15 -to adc_a[6]
+set_location_assignment PIN_J13 -to adc_a[7]
+set_location_assignment PIN_G16 -to adc_a[8]
+set_location_assignment PIN_J15 -to adc_a[9]
+set_location_assignment PIN_J16 -to adc_a[10]
+set_location_assignment PIN_K15 -to adc_a[11]
+
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to adc_a[*]
+
+# 输出使能 (ORA)
+set_location_assignment PIN_K16 -to adc_ora
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to adc_ora
+
+# ========== 串口（CH340）==========
+# EP4CE10常见CH340连接引脚
+set_location_assignment PIN_T4 -to uart_tx
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to uart_tx
+
+# ========== LED指示灯 ==========
+# 使用可用的输出引脚
+set_location_assignment PIN_L3 -to led
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to led
+
+# ========== DAC波形输出 ==========
+# 使用GPIO引脚输出测试信号
+set_location_assignment PIN_L4 -to dac_out
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to dac_out
+
