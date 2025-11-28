@@ -61,12 +61,7 @@ set_location_assignment PIN_T4 -to uart_tx
 set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to uart_tx
 
 # ========== LED指示灯 ==========
-# 使用可用的输出引脚
-set_location_assignment PIN_L3 -to led
+# 采样指示LED（显示ADC采样值，100Hz PWM）
+set_location_assignment PIN_R8 -to led
 set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to led
-
-# ========== DAC波形输出 ==========
-# 使用GPIO引脚输出测试信号
-set_location_assignment PIN_L4 -to dac_out
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to dac_out
 
