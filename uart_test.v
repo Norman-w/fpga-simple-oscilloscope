@@ -5,13 +5,13 @@ module uart_test(
 );
 
 // ========================================
-// 测试数据生成（0x00 → 0xFF循环，20次/秒）
+// 测试数据生成（0x00 → 0xFF循环，1次/秒）
 // ========================================
 parameter CLK_FREQ = 50_000_000;
-parameter SEND_RATE = 20;  // 每秒20个字节
-parameter SEND_PERIOD = CLK_FREQ / SEND_RATE;  // 2,500,000时钟周期 = 50ms
+parameter SEND_RATE = 1;  // 每秒1个字节
+parameter SEND_PERIOD = CLK_FREQ / SEND_RATE;  // 50,000,000时钟周期 = 1秒
 
-reg [21:0] send_counter;
+reg [25:0] send_counter;  // 26位足够容纳50,000,000
 reg [7:0] test_data;
 reg send_trigger;
 
@@ -27,10 +27,10 @@ always @(posedge clk) begin
 end
 
 // ========================================
-// UART发送模块（9600 bps，更稳定可靠）
+// UART发送模块（19200 bps, N-8-1）
 // ========================================
-parameter BAUD_RATE = 9600;
-parameter BIT_PERIOD = CLK_FREQ / BAUD_RATE;  // 5208时钟周期/位
+parameter BAUD_RATE = 19200;
+parameter BIT_PERIOD = CLK_FREQ / BAUD_RATE;  // 2604时钟周期/位
 
 reg [15:0] uart_timer;
 reg [3:0] bit_index;
