@@ -28,7 +28,11 @@ set_global_assignment -name VERILOG_FILE uart_test.v
 set_location_assignment PIN_E1 -to clk
 set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to clk
 
-# ========== UART测试输出 PIN_F14 ==========
-set_location_assignment PIN_F14 -to uart_tx
+# ========== UART测试输出 PIN_F10 ==========
+set_location_assignment PIN_F10 -to uart_tx
 set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to uart_tx
+
+# ========== LED指示（发送指示）==========
+set_location_assignment PIN_R8 -to led
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to led
 
