@@ -15,6 +15,13 @@ reg [25:0] send_counter;  // 26位足够容纳50,000,000
 reg [7:0] test_data;
 reg send_trigger;
 
+// 初始化
+initial begin
+    send_counter = 0;
+    test_data = 0;
+    send_trigger = 0;
+end
+
 always @(posedge clk) begin
     send_counter <= send_counter + 1;
     
@@ -36,6 +43,16 @@ reg [15:0] uart_timer;
 reg [3:0] bit_index;
 reg [7:0] tx_byte;
 reg tx_busy;
+
+// 初始化UART和LED
+initial begin
+    uart_timer = 0;
+    bit_index = 0;
+    tx_byte = 0;
+    tx_busy = 0;
+    uart_tx = 1;  // 空闲状态
+    led = 0;      // LED初始熄灭
+end
 
 always @(posedge clk) begin
     // 等待发送触发，且上一次发送已完成
