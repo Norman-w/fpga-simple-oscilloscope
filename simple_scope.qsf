@@ -56,8 +56,8 @@ set_location_assignment PIN_K1 -to adc_ack
 set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to adc_ack
 
 # ========== 串口（CH340）==========
-# EP4CE10常见CH340连接引脚
-set_location_assignment PIN_T4 -to uart_tx
+# EP4CE10 UART引脚（与uart_test一致）
+set_location_assignment PIN_F10 -to uart_tx
 set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to uart_tx
 
 # ========== LED指示灯 ==========
